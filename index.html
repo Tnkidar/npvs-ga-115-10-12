@@ -319,6 +319,103 @@
       .cards-5 { grid-template-columns: repeat(2, 1fr); }
       .split-2, .split-2.rev, .grid-3, .grid-2, .timeline, .close-grid { grid-template-columns: 1fr; }
     }
+
+    @media (max-width: 768px) {
+      #topbar { top: 12px; left: 14px; right: 14px; }
+      #section-tag { font-size: 13px; padding: 4px 12px; }
+      #pageInfo { font-size: 13px; padding: 4px 12px; }
+      #hint {
+        bottom: 18px; left: 14px; font-size: 12px; padding: 4px 10px;
+        max-width: calc(100vw - 140px);
+      }
+      #controls { bottom: 14px; right: 14px; gap: 8px; }
+      .ctrl-btn { width: 42px; height: 42px; font-size: 20px; }
+      #btnFS { display: none; }
+
+      .slide {
+        align-items: flex-start;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 62px 14px 86px;
+      }
+      .slide.dark {
+        align-items: flex-start;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 0;
+      }
+      .slide.dark .full-img,
+      .slide.dark .scrim { position: fixed; }
+      .hero-wrap { padding: 70px 18px 92px; gap: 16px; }
+      .hero-eyebrow { font-size: 13px; padding: 6px 12px; }
+      .hero-title { font-size: 34px; line-height: 1.22; }
+      .hero-sub { font-size: 16px; line-height: 1.55; }
+      .hero-pills { flex-direction: column; gap: 10px; margin-top: 4px; }
+      .hero-pill { padding: 12px 16px; border-radius: 12px; }
+      .hero-pill strong { font-size: 26px; }
+      .hero-pill span { font-size: 14px; }
+
+      .slide-inner { gap: 14px; }
+      .head-row {
+        flex-direction: column; align-items: flex-start; gap: 8px;
+        padding-bottom: 10px; border-bottom-width: 2.5px;
+      }
+      .kicker { font-size: 13px; padding: 3px 10px; margin-right: 8px; }
+      .t1 { font-size: 24px; line-height: 1.3; }
+      .date-pill { font-size: 13px; padding: 4px 12px; }
+
+      .kpi-4 { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .kpi-tile { padding: 12px 14px; border-radius: 10px; border-top-width: 4px; }
+      .kpi-val { font-size: 30px !important; }
+      .kpi-lbl { font-size: 13.5px; margin-top: 4px; line-height: 1.35; }
+
+      .cards-5 { grid-template-columns: 1fr; gap: 10px; }
+      .nav-card { flex-direction: row; align-items: stretch; border-radius: 12px; }
+      .nav-card-img { width: 112px; height: auto; min-height: 92px; flex-shrink: 0; }
+      .nav-card-num { font-size: 11px; padding: 2px 7px; top: 6px; left: 6px; }
+      .nav-card-body { padding: 10px 12px; gap: 3px; justify-content: center; }
+      .nav-card-body h3 { font-size: 17px; }
+      .nav-card-body p { font-size: 13.5px; }
+
+      .panel { padding: 14px; border-radius: 12px; gap: 10px; }
+      .chart-wrap { height: 270px; }
+      .chart-wrap-sm { height: 290px; }
+
+      .big-list { gap: 10px; }
+      .big-list li {
+        font-size: 17px; padding: 11px 13px; border-left-width: 5px;
+      }
+      .big-list li small { font-size: 13.5px; margin-top: 3px; line-height: 1.45; }
+
+      .photo-stage.h-lg,
+      .photo-stage.h-md,
+      .photo-stage.h-sm,
+      .photo-stage.h-tall { height: 210px; }
+      .img-tag { font-size: 13px; padding: 3px 10px; top: 8px; left: 8px; }
+      .status-tag { font-size: 12px; padding: 3px 9px; top: 8px; right: 8px; }
+      .photo-cap { padding: 10px 13px; }
+      .photo-cap h3 { font-size: 18px; }
+      .photo-cap p { font-size: 14px; }
+
+      .timeline { gap: 10px; }
+      .step-node { padding: 11px 13px; border-top-width: 4px; }
+      .step-date { font-size: 13.5px; }
+      .step-title { font-size: 18px; }
+      .step-desc { font-size: 13.5px; }
+
+      .table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      table.compare th { padding: 10px 8px; font-size: 13.5px; white-space: nowrap; }
+      table.compare td { padding: 10px 8px; font-size: 13.5px; }
+      .badge-ok, .badge-go { font-size: 12px; padding: 3px 8px; white-space: nowrap; }
+
+      .close-grid { gap: 12px; }
+      .close-card { padding: 16px 18px; gap: 6px; }
+      .close-num { font-size: 26px; }
+      .close-card h3 { font-size: 20px; }
+      .close-card p { font-size: 15px; }
+
+      #lightbox-cap { font-size: 16px; }
+    }
   </style>
 </head>
 <body>
@@ -603,7 +700,7 @@
           <div class="panel">
             <div class="chart-wrap-sm"><canvas id="pillarChart"></canvas></div>
           </div>
-          <div style="display:flex; align-items:center;">
+          <div class="table-scroll" style="display:flex; align-items:center;">
             <table class="compare">
               <thead>
                 <tr>
@@ -673,19 +770,24 @@
     let progressChartInst = null;
     let pillarChartInst = null;
 
+    function isMobile() { return window.innerWidth <= 768; }
+
     function renderProgressChart() {
       if (progressChartInst || typeof Chart === 'undefined') return;
+      const mob = isMobile();
       const ctx = document.getElementById('progressChart').getContext('2d');
       progressChartInst = new Chart(ctx, {
         type: 'bar',
         data: {
-          labels: ['原民多功能烘焙教室', '生科館1樓視聽教室', '教學大樓西側廁所', '教學大樓外牆補強'],
+          labels: mob
+            ? ['烘焙教室', '視聽教室', '西側廁所', '外牆補強']
+            : ['原民多功能烘焙教室', '生科館1樓視聽教室', '教學大樓西側廁所', '教學大樓外牆補強'],
           datasets: [{
             label: '完成進度 (%)',
             data: [95, 88, 78, 55],
             backgroundColor: ['#c2590e', '#1f5c41', '#2d7a58', '#529471'],
-            borderRadius: 10,
-            barThickness: 44
+            borderRadius: 8,
+            barThickness: mob ? 28 : 44
           }]
         },
         options: {
@@ -695,19 +797,19 @@
           plugins: {
             legend: { display: false },
             tooltip: {
-              titleFont: { size: 18, family: 'Noto Sans TC' },
-              bodyFont: { size: 18, family: 'Noto Sans TC' },
+              titleFont: { size: mob ? 14 : 18, family: 'Noto Sans TC' },
+              bodyFont: { size: mob ? 14 : 18, family: 'Noto Sans TC' },
               callbacks: { label: (c) => ` 目前進度：${c.raw}%` }
             }
           },
           scales: {
             x: {
               min: 0, max: 100,
-              ticks: { font: { size: 18, weight: 'bold' }, color: '#4a5550', callback: v => v + '%' },
+              ticks: { font: { size: mob ? 12 : 18, weight: 'bold' }, color: '#4a5550', callback: v => v + '%' },
               grid: { color: '#e6e0d2' }
             },
             y: {
-              ticks: { font: { size: 20, weight: 'bold', family: 'Noto Sans TC' }, color: '#143d2b' },
+              ticks: { font: { size: mob ? 14 : 20, weight: 'bold', family: 'Noto Sans TC' }, color: '#143d2b' },
               grid: { display: false }
             }
           }
@@ -717,6 +819,7 @@
 
     function renderPillarChart() {
       if (pillarChartInst || typeof Chart === 'undefined') return;
+      const mob = isMobile();
       const ctx = document.getElementById('pillarChart').getContext('2d');
       pillarChartInst = new Chart(ctx, {
         type: 'doughnut',
@@ -726,25 +829,25 @@
             data: [30, 22, 18, 16, 14],
             backgroundColor: ['#143d2b', '#c2590e', '#2d7a58', '#d9822b', '#5d8a74'],
             borderColor: '#ffffff',
-            borderWidth: 4
+            borderWidth: mob ? 3 : 4
           }]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          cutout: '54%',
+          cutout: '52%',
           plugins: {
             legend: {
               position: 'bottom',
               labels: {
-                font: { size: 17, weight: 'bold', family: 'Noto Sans TC' },
+                font: { size: mob ? 12.5 : 17, weight: 'bold', family: 'Noto Sans TC' },
                 color: '#161c19',
-                padding: 16
+                padding: mob ? 10 : 16
               }
             },
             tooltip: {
-              titleFont: { size: 17 },
-              bodyFont: { size: 17 },
+              titleFont: { size: mob ? 14 : 17 },
+              bodyFont: { size: mob ? 14 : 17 },
               callbacks: { label: (c) => ` 投入比重：${c.raw}%` }
             }
           }
@@ -757,6 +860,7 @@
       slides[cur].classList.remove('active');
       cur = idx;
       slides[cur].classList.add('active');
+      slides[cur].scrollTop = 0;
       progressEl.style.width = ((cur + 1) / total * 100) + '%';
       sectionTagEl.textContent = slides[cur].dataset.section || '';
       pageInfoEl.textContent = (cur + 1) + ' / ' + total;
@@ -791,12 +895,34 @@
     });
 
     document.addEventListener('click', (e) => {
-      if (lightbox.classList.contains('open')) return;
+      if (lightbox.classList.contains('open') || isMobile()) return;
       if (e.target.closest('.nav-card, .photo-box, th, button, a, #controls')) return;
       const x = e.clientX / window.innerWidth;
       if (x > 0.7) next();
       else if (x < 0.3) prev();
     });
+
+    // Mobile horizontal swipe navigation (does not block vertical scroll)
+    let touchX = 0, touchY = 0;
+    document.addEventListener('touchstart', (e) => {
+      if (lightbox.classList.contains('open') || e.touches.length !== 1) return;
+      touchX = e.touches[0].clientX;
+      touchY = e.touches[0].clientY;
+    }, { passive: true });
+    document.addEventListener('touchend', (e) => {
+      if (lightbox.classList.contains('open') || e.changedTouches.length !== 1) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      const dy = e.changedTouches[0].clientY - touchY;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0) next();
+        else prev();
+      }
+    }, { passive: true });
+
+    if (isMobile()) {
+      const hintEl = document.getElementById('hint');
+      if (hintEl) hintEl.textContent = '左右滑動換頁 ｜ 點照片可放大';
+    }
 
     function openLightbox(box) {
       const im = box.querySelector('img');
