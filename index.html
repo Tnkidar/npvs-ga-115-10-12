@@ -321,6 +321,11 @@
     }
 
     @media (max-width: 768px) {
+      .slide-inner, .split-2 > *, .grid-2 > *, .grid-3 > *, .panel, .kpi-tile, .nav-card, .photo-box, .table-scroll {
+        min-width: 0;
+        max-width: 100%;
+      }
+      .slide, .slide.dark { overflow-x: hidden; }
       #topbar { top: 12px; left: 14px; right: 14px; }
       #section-tag { font-size: 13px; padding: 4px 12px; }
       #pageInfo { font-size: 13px; padding: 4px 12px; }
@@ -403,10 +408,11 @@
       .step-title { font-size: 18px; }
       .step-desc { font-size: 13.5px; }
 
-      .table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-      table.compare th { padding: 10px 8px; font-size: 13.5px; white-space: nowrap; }
-      table.compare td { padding: 10px 8px; font-size: 13.5px; }
-      .badge-ok, .badge-go { font-size: 12px; padding: 3px 8px; white-space: nowrap; }
+      .table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; display: block !important; }
+      table.compare { width: 100%; table-layout: auto; }
+      table.compare th { padding: 9px 6px; font-size: 13px; white-space: nowrap; }
+      table.compare td { padding: 9px 6px; font-size: 13px; }
+      .badge-ok, .badge-go { font-size: 11.5px; padding: 3px 7px; white-space: nowrap; }
 
       .close-grid { gap: 12px; }
       .close-card { padding: 16px 18px; gap: 6px; }
